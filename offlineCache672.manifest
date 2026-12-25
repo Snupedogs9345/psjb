@@ -1,0 +1,20 @@
+CACHE MANIFEST
+# v1.6 : 25-12-2026
+index672.html
+ps4.jpg
+common/functions.js
+common/exploit.js
+jb/jb.js
+jb/oldjb.js
+payloads/goldhen.js
+payloads/goldhen.bin
+payloads/goldhen23.js
+payloads/preloader.js
+payloads/loader.js
+payloads/backup.js
+payloads/disableupdates.js
+payloads/enableupdates.js
+payloads/ftp.js
+payloads/restore.js
+payloads/hen.js
+payloads/fanthreshold.js
