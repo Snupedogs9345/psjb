@@ -2,52 +2,275 @@
 <head>
 <title>PS4 Jailbreak 6.72</title>
 <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <style>
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body.bg {
+  color: #1c2b4a;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #cfe6ff;
+  background-image: url("ps4.jpg");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  padding: 28px 14px 40px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(25, 45, 90, 0.25), 0 2px 8px rgba(25, 45, 90, 0.12);
+  padding: 22px 24px 24px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  color: #5b76a3;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.status {
+  background: #edf5ff;
+  border: 1px solid #cfe2ff;
+  border-radius: 12px;
+  color: #17427a;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0;
+  padding: 12px 14px;
+  text-align: center;
+  word-wrap: break-word;
+}
+
+.badges {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.badge {
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 4px;
+  padding: 5px 12px;
+}
+
+.badge-success {
+  background: #e3f6e8;
+  color: #176b34;
+}
+
+.badge-fail {
+  background: #fdeaea;
+  color: #9b2c2c;
+}
+
+.panel {
+  background: rgba(248, 251, 255, 0.82);
+  border: 1px solid #d9e9fb;
+  border-radius: 14px;
+  margin-top: 16px;
+  padding: 14px;
+}
+
+.panel-title {
+  color: #52719e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin: 0 0 10px 4px;
+  text-transform: uppercase;
+}
+
+.button-row,
+.payload-grid {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin: -5px;
+}
+
 .button {
-  background-color: #003263;  
-  border-radius: 5px;
-  color: white;
-  padding: .5em;
+  -webkit-align-items: center;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  display: -webkit-flex;
+  display: flex;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  -webkit-justify-content: center;
+  justify-content: center;
+  line-height: 1.25;
+  margin: 5px;
+  min-height: 46px;
+  padding: 10px 14px;
+  text-align: center;
   text-decoration: none;
-  height:100%;
-  display:inline-table;
-  font-family: system-ui;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .button:focus,
 .button:hover {
-  background-color: #007bff;
-  color: White;
-}
-
-.titlehead {
-  background-color: #003263;  
-  border-radius: 5px;
-  color: white;
-  padding: .5em;
   text-decoration: none;
-  text-align: center;
-  margin-top: -10px;
-  margin-bottom: -10px;
-  font-family: system-ui;
 }
 
-.titlehead:focus,
-.titlehead:hover {
-  background-color: #007bff;
-  color: White;
+.button-row .button {
+  -webkit-flex: 1 1 180px;
+  flex: 1 1 180px;
 }
 
-.bg {
-  /* The image used */
-  background-image: url("ps4.jpg");
+.button-primary {
+  background: #2e6fd8;
+  box-shadow: 0 3px 0 #1f56b3;
+  color: #ffffff;
+}
 
-  
+.button-primary:hover,
+.button-primary:focus {
+  background: #3b7fe9;
+}
 
-  /* Center and scale the image nicely */
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+.button-primary:active {
+  box-shadow: 0 1px 0 #1f56b3;
+}
+
+.button-accent {
+  background: #6758e0;
+  box-shadow: 0 3px 0 #4e40bb;
+  color: #ffffff;
+}
+
+.button-accent:hover,
+.button-accent:focus {
+  background: #7668eb;
+}
+
+.button-accent:active {
+  box-shadow: 0 1px 0 #4e40bb;
+}
+
+.button-gold {
+  background: #f3ae3d;
+  border-color: #e49a22;
+  box-shadow: 0 3px 0 #c97e12;
+  color: #3d2600;
+}
+
+.button-gold:hover,
+.button-gold:focus {
+  background: #f8bd59;
+}
+
+.button-gold:active {
+  box-shadow: 0 1px 0 #c97e12;
+}
+
+.button-secondary {
+  background: #ffffff;
+  border-color: #b9d4f5;
+  box-shadow: 0 2px 0 rgba(20, 60, 120, 0.08);
+  color: #17427a;
+}
+
+.button-secondary:hover,
+.button-secondary:focus {
+  background: #eef6ff;
+  border-color: #8fbdf0;
+}
+
+.button-secondary:active {
+  box-shadow: 0 1px 0 rgba(20, 60, 120, 0.08);
+}
+
+.payload-grid .button {
+  -webkit-flex: 1 1 240px;
+  flex: 1 1 240px;
+}
+
+.fan-control {
+  -webkit-align-items: stretch;
+  align-items: stretch;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex: 1 1 320px;
+  flex: 1 1 320px;
+  margin: 5px;
+}
+
+.fan-control .button {
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  margin: 0;
+  border-radius: 10px 0 0 10px;
+}
+
+.fan-control .select {
+  background: #ffffff;
+  border: 1px solid #b9d4f5;
+  border-left: 0;
+  border-radius: 0 10px 10px 0;
+  color: #17427a;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  padding: 0 8px;
+  width: 92px;
+}
+
+.fan-control .select:focus {
+  border-color: #8fbdf0;
+  outline: none;
+}
+
+@media (max-width: 560px) {
+  body.bg {
+    padding: 14px 10px 24px;
+    background-attachment: scroll;
+  }
+
+  .card {
+    padding: 18px 14px 20px;
+  }
+
+  .button-row .button,
+  .payload-grid .button,
+  .fan-control {
+    -webkit-flex-basis: 100%;
+    flex-basis: 100%;
+  }
 }
 </style></head>
 <body class="bg">
@@ -76,47 +299,54 @@
 <script src="payloads/hen.js"></script>
 <script src="payloads/fanthreshold.js"></script>
 <script>setTimeout(function(){document.getElementById("log").innerHTML="fake_vtable: "+fake_vtable.toString()+"  saveall_addr: "+saveall_addr.toString()+"  fake_vt_ptr_bak: "+fake_vt_ptr_bak.toString()+"  pivot_addr: "+pivot_addr.toString()+"  fake_vt_ptr: "+fake_vt_ptr.toString();},500);</script>
-<h1 id="progress" class="titlehead">PS4 Jailbreak 6.72</h1><hr><br>
 <div id="log" style="display:none;"></div>
-<span id="success" style="background-color:limegreen;color:black;" class="titlehead"></span>&nbsp;&nbsp;&nbsp;&nbsp;
-<span id="fail" style="background-color:firebrick;color:black;" class="titlehead"></span>
-<div>
-<table align="center" style="width:600px;margin-top:30px;">
-<tr>
-<td align="center" id="exploit" colspan="2">
-<a href="#" class="button" onclick="load_OLDJB(); return false" style="width:28%">Old Exploit</a>
-<a href="#" class="button" onclick="load_Both(); return false" style="width:28%">Exploit + GoldHEN</a>
-<a href="#" class="button" onclick="load_JB(); return false" style="width:28%">New Exploit</a>
-</td>
-<td align="center" id="jailbreak" colspan="2" style="display:none"><a href="#" class="button" onclick="load_payload('goldhen'); return false" style="width:28%">GoldHEN</a>
-<a href="#" class="button" onclick="load_payload('goldhen23'); return false" style="width:28%">GoldHEN 2.3</a>
-<a href="#" class="button" onclick="load_payload('hen'); return false" style="width:28%">HEN</a>
-</td>
-</tr>
-<tr><td><br/></td></tr>
-<tr>
-<td colspan="2" align="center"><hr><br></td>
-</tr>
-<tr>
-<td align="center" colspan="2"><a href="#" class="button" onclick="load_payload('binloader'); return false" style="width:43%">Bin Loader</a></td>
-</tr><tr><td><br/></td></tr>
-<tr>
-<td align="center" colspan="2"><a href="#" class="button" onclick="load_payload('disableupdates'); return false" style="width:43%">Disable Updates</a>
-<a href="#" class="button" onclick="load_payload('enableupdates'); return false" style="width:43%">Enable Updates</a></td>
-</tr><tr><td><br/></td></tr>
-<tr>
-<td align="center" colspan="2">
-<a href="#" class="button" onclick="load_payload('restore'); return false" style="width:43%">Restore</a>
-<a href="#" class="button" onclick="load_payload('fanthreshold'); return false" style="width:43%;border-radius: 5px 0px 0px 5px;">Set Fan Threshold</a>
-<select id="temp" style="height:42px;border-radius: 0px 5px 5px 0px;position: absolute;" class="button">
-<option value="40">40°C</option><option value="41">41°C</option><option value="42">42°C</option><option value="43">43°C</option><option value="44">44°C</option><option value="45">45°C</option><option value="46">46°C</option><option value="47">47°C</option><option value="48">48°C</option><option value="49">49°C</option><option value="50">50°C</option><option value="51">51°C</option><option value="52">52°C</option><option value="53">53°C</option><option value="54">54°C</option><option value="55">55°C</option><option value="56">56°C</option><option value="57">57°C</option><option value="58">58°C</option><option value="59">59°C</option><option value="60">60°C</option><option value="61">61°C</option><option value="62">62°C</option><option value="63">63°C</option><option value="64">64°C</option><option value="65">65°C</option><option value="66">66°C</option><option value="67">67°C</option><option value="68">68°C</option><option value="69">69°C</option><option value="70" selected>70°C</option><option value="71">71°C</option><option value="72">72°C</option><option value="73">73°C</option><option value="74">74°C</option><option value="75">75°C</option><option value="76">76°C</option><option value="77">77°C</option><option value="78">78°C</option><option value="79">79°C</option>
-</select>
-</td>
-</tr><tr><td><br/></td></tr>
-<tr>
-<td align="center" colspan="2"><a href="#" class="button" onclick="load_payload('ftp'); return false" style="width:43%">FTP</a>
-<a href="#" class="button" onclick="load_payload('backup'); return false" style="width:43%">BackUp</a></td>
-</tr>
-</table></div>
+<div class="wrap">
+  <div class="card">
+    <div class="hero">
+      <div class="eyebrow">PS4 &middot; Firmware 6.72</div>
+      <h1 id="progress" class="status">PS4 Jailbreak 6.72</h1>
+      <div class="badges">
+        <span id="success" class="badge badge-success">Success: 0</span>
+        <span id="fail" class="badge badge-fail">Fail: 0</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Jailbreak</div>
+      <div id="exploit">
+        <div class="button-row">
+          <a href="#" class="button button-primary" onclick="load_OLDJB(); return false">Old Exploit</a>
+          <a href="#" class="button button-accent" onclick="load_Both(); return false">Exploit + GoldHEN</a>
+          <a href="#" class="button button-primary" onclick="load_JB(); return false">New Exploit</a>
+        </div>
+      </div>
+      <div id="jailbreak" style="display:none">
+        <div class="button-row">
+          <a href="#" class="button button-gold" onclick="load_payload('goldhen'); return false">GoldHEN</a>
+          <a href="#" class="button button-gold" onclick="load_payload('goldhen23'); return false">GoldHEN 2.3</a>
+          <a href="#" class="button button-secondary" onclick="load_payload('hen'); return false">HEN</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Payloads</div>
+      <div class="payload-grid">
+        <a href="#" class="button button-secondary" onclick="load_payload('binloader'); return false">Bin Loader</a>
+        <a href="#" class="button button-secondary" onclick="load_payload('disableupdates'); return false">Disable Updates</a>
+        <a href="#" class="button button-secondary" onclick="load_payload('enableupdates'); return false">Enable Updates</a>
+        <a href="#" class="button button-secondary" onclick="load_payload('ftp'); return false">FTP</a>
+        <a href="#" class="button button-secondary" onclick="load_payload('backup'); return false">BackUp</a>
+        <a href="#" class="button button-secondary" onclick="load_payload('restore'); return false">Restore</a>
+        <div class="fan-control">
+          <a href="#" class="button button-secondary" onclick="load_payload('fanthreshold'); return false">Set Fan Threshold</a>
+          <select id="temp" class="select">
+            <option value="40">40&deg;C</option><option value="41">41&deg;C</option><option value="42">42&deg;C</option><option value="43">43&deg;C</option><option value="44">44&deg;C</option><option value="45">45&deg;C</option><option value="46">46&deg;C</option><option value="47">47&deg;C</option><option value="48">48&deg;C</option><option value="49">49&deg;C</option><option value="50">50&deg;C</option><option value="51">51&deg;C</option><option value="52">52&deg;C</option><option value="53">53&deg;C</option><option value="54">54&deg;C</option><option value="55">55&deg;C</option><option value="56">56&deg;C</option><option value="57">57&deg;C</option><option value="58">58&deg;C</option><option value="59">59&deg;C</option><option value="60">60&deg;C</option><option value="61">61&deg;C</option><option value="62">62&deg;C</option><option value="63">63&deg;C</option><option value="64">64&deg;C</option><option value="65">65&deg;C</option><option value="66">66&deg;C</option><option value="67">67&deg;C</option><option value="68">68&deg;C</option><option value="69">69&deg;C</option><option value="70" selected>70&deg;C</option><option value="71">71&deg;C</option><option value="72">72&deg;C</option><option value="73">73&deg;C</option><option value="74">74&deg;C</option><option value="75">75&deg;C</option><option value="76">76&deg;C</option><option value="77">77&deg;C</option><option value="78">78&deg;C</option><option value="79">79&deg;C</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
